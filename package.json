@@ -1,0 +1,51 @@
+{
+  "name": "tvoMokaFE",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "api:sync": "node scripts/sync-openapi.mjs",
+    "i18n:check": "node scripts/check-i18n.mjs",
+    "serve:ssr": "node dist/tvoMokaFE/server/server.mjs",
+    "serve:ssr:tvoMokaFE": "node dist/tvoMokaFE/server/server.mjs"
+  },
+  "private": true,
+  "packageManager": "npm@11.19.1",
+  "dependencies": {
+    "@angular/common": "^22.1.0",
+    "@angular/compiler": "^22.1.0",
+    "@angular/core": "^22.1.0",
+    "@angular/forms": "^22.1.0",
+    "@angular/platform-browser": "^22.1.0",
+    "@angular/platform-server": "^22.1.0",
+    "@angular/router": "^22.1.0",
+    "@angular/ssr": "^22.1.8",
+    "@jsverse/transloco": "^8.4.0",
+    "@primeuix/themes": "^3.0.1",
+    "express": "^5.1.0",
+    "primeicons": "^8.0.1",
+    "primeng": "^22.1.1",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.1.8",
+    "@angular/cli": "^22.1.8",
+    "@angular/compiler-cli": "^22.1.0",
+    "@eslint/js": "^10.0.1",
+    "@types/express": "^5.0.1",
+    "@types/node": "^20.17.19",
+    "angular-eslint": "^22.5.0",
+    "eslint": "^10.11.0",
+    "jsdom": "^28.0.0",
+    "prettier": "^3.8.1",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.70.1",
+    "vitest": "^4.0.8"
+  }
+}

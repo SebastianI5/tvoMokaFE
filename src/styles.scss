@@ -1,0 +1,269 @@
+@import 'primeicons/primeicons.css';
+
+:root {
+  --tvo-font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+  --tvo-canvas: #f4f6f8;
+  --tvo-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --tvo-page-bg: var(--tvo-canvas);
+  --tvo-text: var(--p-text-color, #1d2939);
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: var(--tvo-font-family);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--tvo-text);
+  background: var(--tvo-page-bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+a {
+  color: var(--p-primary-700, #134e4a);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--p-primary-500, #0f766e) 22%, white);
+}
+
+.page-header {
+  margin-bottom: 1.25rem;
+}
+
+.page-header h1,
+.page > h1 {
+  margin: 0 0 0.35rem;
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  color: var(--p-surface-900, #101828);
+}
+
+.page-header p,
+.page > p {
+  margin: 0;
+  max-width: 42rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--p-text-muted-color);
+}
+
+label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--p-surface-800, #1d2939);
+}
+
+.p-button {
+  transition:
+    transform 140ms var(--tvo-ease-out),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.p-button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.p-button:focus-visible {
+  outline: 2px solid var(--p-primary-200, #99f6e4);
+  outline-offset: 2px;
+}
+
+.row-actions.p-popover {
+  width: min(18rem, calc(100vw - 1.5rem));
+  overflow: visible;
+}
+
+.row-actions .p-popover-content {
+  padding: 0.25rem;
+}
+
+.row-actions .p-menu {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.row-actions .popover-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.5rem 0.5rem 0.25rem;
+}
+
+.row-actions .popover-field .p-multiselect {
+  width: 100%;
+}
+
+.row-actions .p-menu .is-danger .p-menu-item-link,
+.row-actions .p-menu .is-danger .p-menu-item-icon,
+.row-actions .p-menu .is-danger .p-menu-item-label {
+  color: var(--p-red-600);
+}
+
+.p-dialog {
+  transform-origin: center;
+}
+
+.p-dialog .p-dialog-header {
+  padding-bottom: 0.25rem;
+}
+
+.p-dialog .p-dialog-title {
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+
+.p-dialog .p-dialog-footer {
+  justify-content: flex-end;
+}
+
+.p-confirmdialog {
+  width: min(28rem, calc(100vw - 2rem));
+}
+
+.p-confirmdialog .p-dialog-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+}
+
+.p-confirmdialog .p-confirmdialog-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--p-primary-500) 14%, white);
+  color: var(--p-primary-800);
+  font-size: 1rem;
+}
+
+.p-confirmdialog:has(.pi-exclamation-triangle) .p-confirmdialog-icon {
+  background: var(--p-red-50, #fef2f2);
+  color: var(--p-red-700, #b91c1c);
+}
+
+.p-confirmdialog .p-confirmdialog-message {
+  margin: 0.3rem 0 0;
+  color: var(--p-text-muted-color);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.p-menu {
+  min-width: 12rem;
+}
+
+@media (max-width: 640px) {
+  .p-inputtext,
+  .p-password-input,
+  .p-select-label,
+  .p-multiselect-label {
+    font-size: 16px;
+  }
+}
+
+/* Toasts — same visual language as .p-confirmdialog above. */
+.tvo-toast {
+  width: min(26rem, calc(100vw - 2rem));
+}
+
+.tvo-toast .p-toast-message {
+  border: 1px solid var(--p-content-border-color);
+  border-left-width: 4px;
+  border-radius: var(--p-border-radius-md, 8px);
+  background: var(--p-content-background, #fff);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 10%);
+}
+
+.tvo-toast .p-toast-message-content {
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+}
+
+.tvo-toast .p-toast-message-icon {
+  flex: 0 0 auto;
+  margin-top: 0.1rem;
+  font-size: 1.05rem;
+}
+
+.tvo-toast .p-toast-summary {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* The error reason lives here, so it must stay readable and wrap freely. */
+.tvo-toast .p-toast-detail {
+  margin-top: 0.25rem;
+  color: var(--p-text-muted-color);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.tvo-toast .p-toast-message-success {
+  border-left-color: var(--p-green-500, #22c55e);
+}
+.tvo-toast .p-toast-message-success .p-toast-message-icon {
+  color: var(--p-green-600, #16a34a);
+}
+
+.tvo-toast .p-toast-message-error {
+  border-left-color: var(--p-red-500, #ef4444);
+}
+.tvo-toast .p-toast-message-error .p-toast-message-icon {
+  color: var(--p-red-600, #dc2626);
+}
+
+.tvo-toast .p-toast-message-warn {
+  border-left-color: var(--p-amber-500, #f59e0b);
+}
+.tvo-toast .p-toast-message-warn .p-toast-message-icon {
+  color: var(--p-amber-600, #d97706);
+}
+
+.tvo-toast .p-toast-message-info {
+  border-left-color: var(--p-primary-500);
+}
+.tvo-toast .p-toast-message-info .p-toast-message-icon {
+  color: var(--p-primary-700);
+}
+
+@media (max-width: 640px) {
+  .tvo-toast {
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p-button {
+    transition: none;
+  }
+
+  .p-button:active:not(:disabled) {
+    transform: none;
+  }
+}

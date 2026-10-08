@@ -1,0 +1,90 @@
+{
+  "fields": {
+    "email": "Email",
+    "password": "Password",
+    "newPassword": "Nuova password",
+    "firstName": "Nome",
+    "lastName": "Cognome"
+  },
+  "errors": {
+    "generic": "Qualcosa è andato storto. Riprova.",
+    "loginFailed": "Credenziali non valide",
+    "registerFailed": "Registrazione non riuscita. Riprova.",
+    "forgotFailed": "Impossibile inviare l’email di reset. Riprova.",
+    "resetFailed": "Impossibile aggiornare la password. Riprova."
+  },
+  "login": {
+    "title": "Accedi",
+    "subtitle": "Usa email e password di lavoro.",
+    "submit": "Accedi",
+    "forgot": "Password dimenticata?",
+    "register": "Crea un account"
+  },
+  "register": {
+    "title": "Crea account",
+    "subtitle": "Registrati per accedere all’area di lavoro.",
+    "submit": "Registrati",
+    "login": "Hai già un account? Accedi",
+    "passwordHint": "Almeno 10 caratteri, con una lettera e una cifra.",
+    "success": "Registrazione completata. Controlla l’email per verificare l’account."
+  },
+  "forgot": {
+    "title": "Reimposta password",
+    "subtitle": "Ti invieremo un link via email.",
+    "submit": "Invia link",
+    "back": "Torna al login",
+    "success": "Se l’email è registrata, ti invieremo le istruzioni per reimpostare la password."
+  },
+  "reset": {
+    "title": "Scegli una nuova password",
+    "subtitle": "Almeno 10 caratteri, con una lettera e una cifra.",
+    "submit": "Aggiorna password",
+    "back": "Torna al login",
+    "missingToken": "Token di reset mancante",
+    "success": "Password aggiornata."
+  },
+  "verify": {
+    "title": "Verifica email",
+    "subtitle": "Conferma dell’indirizzo email.",
+    "pending": "Verifica in corso…",
+    "login": "Vai al login",
+    "missingToken": "Token di verifica mancante",
+    "failed": "Verifica non riuscita",
+    "success": "Email verificata."
+  },
+  "confirmDeletion": {
+    "title": "Conferma cancellazione account",
+    "subtitle": "Inizia un periodo di grazia prima della cancellazione definitiva.",
+    "pending": "Elaborazione…",
+    "home": "Torna alla home",
+    "cancelHint": "Ti abbiamo inviato via email un link per annullare durante il periodo di grazia.",
+    "purgeAt": "Cancellazione programmata",
+    "missingToken": "Token di conferma mancante",
+    "failed": "Conferma non riuscita",
+    "success": "Cancellazione account programmata."
+  },
+  "cancelDeletion": {
+    "title": "Annulla cancellazione account",
+    "subtitle": "Ripristino del tuo account.",
+    "pending": "Annullamento…",
+    "login": "Vai al login",
+    "missingToken": "Token di annullamento mancante",
+    "failed": "Annullamento non riuscito",
+    "success": "Cancellazione account annullata."
+  },
+  "toast": {
+    "loginFailed": "Accesso non riuscito",
+    "registerFailed": "Registrazione non riuscita",
+    "registerSuccess": "Registrazione completata",
+    "forgotSent": "Email inviata",
+    "forgotFailed": "Invio email non riuscito",
+    "resetSuccess": "Password reimpostata",
+    "resetFailed": "Reimpostazione non riuscita",
+    "verifySuccess": "Email verificata",
+    "verifyFailed": "Verifica non riuscita",
+    "deletionConfirmed": "Eliminazione confermata",
+    "deletionConfirmFailed": "Conferma non riuscita",
+    "deletionCancelled": "Eliminazione annullata",
+    "deletionCancelFailed": "Annullamento non riuscito"
+  }
+}

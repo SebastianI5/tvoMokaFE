@@ -1,0 +1,70 @@
+{
+  "home": {
+    "title": "Enterprise CRM, ready to extend",
+    "subtitle": "tvoMOKA is a secure boilerplate with auth, RBAC, audit, and SSR-friendly public pages."
+  },
+  "nav": {
+    "login": "Sign in",
+    "register": "Create account",
+    "menu": "Open menu"
+  },
+  "legal": {
+    "privacyTitle": "Privacy policy",
+    "privacyBody": "This placeholder privacy notice will be replaced with your organization’s legal text."
+  },
+  "user": {
+    "profile": "Profile",
+    "logout": "Sign out"
+  },
+  "profile": {
+    "title": "Your profile",
+    "description": "Manage how you appear in the workspace and your language preference.",
+    "detailsTitle": "Personal details",
+    "detailsDescription": "Your email is fixed. Name and language can be updated anytime.",
+    "email": "Email",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "locale": "Language",
+    "localeEn": "English",
+    "localeIt": "Italian",
+    "save": "Save changes",
+    "saved": "Profile updated.",
+    "loadError": "Unable to load profile.",
+    "saveError": "Unable to save profile.",
+    "emailVerified": "Email verified",
+    "emailUnverified": "Email not verified",
+    "statusActive": "Active",
+    "statusDisabled": "Disabled",
+    "statusPendingVerification": "Pending verification",
+    "statusPendingDeletion": "Pending deletion",
+    "securityTitle": "Password",
+    "securityDescription": "Change your password. Other sessions will be signed out.",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "passwordHint": "At least 10 characters, with a letter and a digit.",
+    "changePassword": "Update password",
+    "passwordChanged": "Password updated.",
+    "passwordError": "Unable to update password.",
+    "dangerTitle": "Danger zone",
+    "dangerDescription": "Request account deletion. You’ll get a confirmation email and a grace period before permanent purge.",
+    "deleteAccount": "Delete my account",
+    "deleteTitle": "Delete your account?",
+    "deleteConfirmBody": "We will email a confirmation link. After you confirm, a grace period applies, then the account is permanently deleted.",
+    "deleteConfirm": "Send deletion email",
+    "cancel": "Cancel",
+    "deleteSent": "Check your inbox to confirm deletion.",
+    "deleteError": "Unable to request deletion."
+  },
+  "menu": {
+    "dashboard": "Dashboard",
+    "users": "Users",
+    "roles": "Roles",
+    "settings": "Settings",
+    "audit": "Audit"
+  },
+  "toast": {
+    "networkError": "Could not reach the server. Check your connection.",
+    "success": "Done",
+    "error": "Something went wrong"
+  }
+}

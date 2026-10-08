@@ -1,0 +1,70 @@
+{
+  "home": {
+    "title": "CRM enterprise, pronto da estendere",
+    "subtitle": "tvoMOKA è un boilerplate sicuro con auth, RBAC, audit e pagine pubbliche SSR."
+  },
+  "nav": {
+    "login": "Accedi",
+    "register": "Crea account",
+    "menu": "Apri menu"
+  },
+  "legal": {
+    "privacyTitle": "Informativa sulla privacy",
+    "privacyBody": "Questo testo privacy è un placeholder da sostituire con il documento legale dell’organizzazione."
+  },
+  "user": {
+    "profile": "Profilo",
+    "logout": "Esci"
+  },
+  "profile": {
+    "title": "Il tuo profilo",
+    "description": "Gestisci come appari nell’area di lavoro e la lingua preferita.",
+    "detailsTitle": "Dati personali",
+    "detailsDescription": "L’email non si può cambiare. Nome e lingua sì, quando vuoi.",
+    "email": "Email",
+    "firstName": "Nome",
+    "lastName": "Cognome",
+    "locale": "Lingua",
+    "localeEn": "Inglese",
+    "localeIt": "Italiano",
+    "save": "Salva modifiche",
+    "saved": "Profilo aggiornato.",
+    "loadError": "Impossibile caricare il profilo.",
+    "saveError": "Impossibile salvare il profilo.",
+    "emailVerified": "Email verificata",
+    "emailUnverified": "Email non verificata",
+    "statusActive": "Attivo",
+    "statusDisabled": "Disabilitato",
+    "statusPendingVerification": "In attesa di verifica",
+    "statusPendingDeletion": "Cancellazione in sospeso",
+    "securityTitle": "Password",
+    "securityDescription": "Cambia la password. Le altre sessioni verranno disconnesse.",
+    "currentPassword": "Password attuale",
+    "newPassword": "Nuova password",
+    "passwordHint": "Almeno 10 caratteri, con una lettera e una cifra.",
+    "changePassword": "Aggiorna password",
+    "passwordChanged": "Password aggiornata.",
+    "passwordError": "Impossibile aggiornare la password.",
+    "dangerTitle": "Zona pericolosa",
+    "dangerDescription": "Richiedi la cancellazione dell’account. Riceverai una email di conferma e un periodo di grazia prima della cancellazione definitiva.",
+    "deleteAccount": "Elimina il mio account",
+    "deleteTitle": "Eliminare l’account?",
+    "deleteConfirmBody": "Ti invieremo un link di conferma. Dopo la conferma c’è un periodo di grazia, poi l’account viene cancellato in modo definitivo.",
+    "deleteConfirm": "Invia email di cancellazione",
+    "cancel": "Annulla",
+    "deleteSent": "Controlla la casella email per confermare.",
+    "deleteError": "Impossibile richiedere la cancellazione."
+  },
+  "menu": {
+    "dashboard": "Dashboard",
+    "users": "Utenti",
+    "roles": "Ruoli",
+    "settings": "Impostazioni",
+    "audit": "Audit"
+  },
+  "toast": {
+    "networkError": "Impossibile contattare il server. Controlla la connessione.",
+    "success": "Operazione completata",
+    "error": "Operazione non riuscita"
+  }
+}

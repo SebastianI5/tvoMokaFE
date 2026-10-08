@@ -1,0 +1,90 @@
+{
+  "fields": {
+    "email": "Email",
+    "password": "Password",
+    "newPassword": "New password",
+    "firstName": "First name",
+    "lastName": "Last name"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "loginFailed": "Invalid credentials",
+    "registerFailed": "Unable to register. Please try again.",
+    "forgotFailed": "Unable to send reset email. Please try again.",
+    "resetFailed": "Unable to update password. Please try again."
+  },
+  "login": {
+    "title": "Sign in",
+    "subtitle": "Use your work email and password.",
+    "submit": "Sign in",
+    "forgot": "Forgot password?",
+    "register": "Create an account"
+  },
+  "register": {
+    "title": "Create account",
+    "subtitle": "Register to access the workspace.",
+    "submit": "Register",
+    "login": "Already have an account? Sign in",
+    "passwordHint": "At least 10 characters, with a letter and a digit.",
+    "success": "Registration successful. Check your email to verify."
+  },
+  "forgot": {
+    "title": "Reset password",
+    "subtitle": "We will email you a reset link.",
+    "submit": "Send reset link",
+    "back": "Back to sign in",
+    "success": "If the email exists, password reset instructions were sent."
+  },
+  "reset": {
+    "title": "Choose a new password",
+    "subtitle": "At least 10 characters, with a letter and a digit.",
+    "submit": "Update password",
+    "back": "Back to sign in",
+    "missingToken": "Missing reset token",
+    "success": "Password updated."
+  },
+  "verify": {
+    "title": "Verify email",
+    "subtitle": "Confirming your email address.",
+    "pending": "Verifying…",
+    "login": "Go to sign in",
+    "missingToken": "Missing verification token",
+    "failed": "Verification failed",
+    "success": "Email verified."
+  },
+  "confirmDeletion": {
+    "title": "Confirm account deletion",
+    "subtitle": "This starts a grace period before permanent deletion.",
+    "pending": "Processing deletion…",
+    "home": "Back to home",
+    "cancelHint": "A cancellation link was sent to your email for the grace period.",
+    "purgeAt": "Scheduled purge",
+    "missingToken": "Missing confirmation token",
+    "failed": "Confirmation failed",
+    "success": "Account scheduled for deletion."
+  },
+  "cancelDeletion": {
+    "title": "Cancel account deletion",
+    "subtitle": "Restoring your account.",
+    "pending": "Cancelling…",
+    "login": "Go to sign in",
+    "missingToken": "Missing cancellation token",
+    "failed": "Cancellation failed",
+    "success": "Account deletion cancelled."
+  },
+  "toast": {
+    "loginFailed": "Sign in failed",
+    "registerFailed": "Registration failed",
+    "registerSuccess": "Registration complete",
+    "forgotSent": "Email sent",
+    "forgotFailed": "Could not send email",
+    "resetSuccess": "Password reset",
+    "resetFailed": "Could not reset password",
+    "verifySuccess": "Email verified",
+    "verifyFailed": "Verification failed",
+    "deletionConfirmed": "Deletion confirmed",
+    "deletionConfirmFailed": "Could not confirm deletion",
+    "deletionCancelled": "Deletion cancelled",
+    "deletionCancelFailed": "Could not cancel deletion"
+  }
+}

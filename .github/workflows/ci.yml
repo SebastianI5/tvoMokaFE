@@ -1,0 +1,37 @@
+name: CI
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Sync OpenAPI (BE sibling or existing copy)
+        run: |
+          mkdir -p openapi
+          if [ -f ../tvoMokaBE/openapi/openapi.json ]; then
+            cp ../tvoMokaBE/openapi/openapi.json openapi/openapi.json
+          else
+            npm run api:sync
+          fi
+      - name: Lint
+        # The project had no lint target at all, so nothing checked the Angular
+        # half of the codebase — including the template accessibility rules,
+        # which had four genuine violations when this was introduced.
+        run: npm run lint
+
+      - name: i18n key parity
+        # `npm run i18n:check` already existed but nothing ran it, so a
+        # translation added to one locale and forgotten in the other reached
+        # main unnoticed.
+        run: npm run i18n:check
+
+      - run: npm run build
+      - run: npm test -- --watch=false
