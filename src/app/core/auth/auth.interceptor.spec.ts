@@ -7,7 +7,7 @@ import {
 } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { TestBed } from '@angular/core/testing';
-import { Observable, of, throwError } from 'rxjs';
+import { firstValueFrom, Observable, of, throwError } from 'rxjs';
 import { API_URL } from '../api/api.config';
 import { AuthService } from './auth.service';
 import { authInterceptor } from './auth.interceptor';
@@ -29,10 +29,7 @@ describe('authInterceptor', () => {
   let refreshResult: () => Observable<unknown>;
 
   /** Runs the interceptor with a stubbed downstream handler. */
-  function run(
-    req: HttpRequest<unknown>,
-    handler: HttpHandlerFn,
-  ): Observable<unknown> {
+  function run(req: HttpRequest<unknown>, handler: HttpHandlerFn): Observable<unknown> {
     return TestBed.runInInjectionContext(() =>
       authInterceptor(req, handler),
     ) as Observable<unknown>;
@@ -92,18 +89,14 @@ describe('authInterceptor', () => {
     const handler: HttpHandlerFn = (r) => {
       attempts += 1;
       if (attempts === 1) {
-        return throwError(
-          () => new HttpErrorResponse({ status: HttpStatusCode.Unauthorized }),
-        );
+        return throwError(() => new HttpErrorResponse({ status: HttpStatusCode.Unauthorized }));
       }
       // The retry must carry the marker, or a second 401 would refresh again.
       expect(r.headers.has('X-Auth-Retry')).toBe(true);
       return of(new HttpResponse({ status: 200, body: { ok: true } }));
     };
 
-    const result = await firstValue(
-      run(new HttpRequest('GET', `${API}/users`), handler),
-    );
+    const result = await firstValue(run(new HttpRequest('GET', `${API}/users`), handler));
 
     expect(refreshCalls).toBe(1);
     expect(attempts).toBe(2);
@@ -112,9 +105,7 @@ describe('authInterceptor', () => {
 
   it('does not retry a request that was already retried', async () => {
     const handler: HttpHandlerFn = () =>
-      throwError(
-        () => new HttpErrorResponse({ status: HttpStatusCode.Unauthorized }),
-      );
+      throwError(() => new HttpErrorResponse({ status: HttpStatusCode.Unauthorized }));
 
     const req = new HttpRequest('GET', `${API}/users`, {
       headers: new HttpRequest('GET', '/').headers.set('X-Auth-Retry', '1'),
@@ -128,13 +119,9 @@ describe('authInterceptor', () => {
 
   it('clears the session and redirects when the refresh itself fails', async () => {
     refreshResult = () =>
-      throwError(
-        () => new HttpErrorResponse({ status: HttpStatusCode.Unauthorized }),
-      );
+      throwError(() => new HttpErrorResponse({ status: HttpStatusCode.Unauthorized }));
     const handler: HttpHandlerFn = () =>
-      throwError(
-        () => new HttpErrorResponse({ status: HttpStatusCode.Unauthorized }),
-      );
+      throwError(() => new HttpErrorResponse({ status: HttpStatusCode.Unauthorized }));
 
     await expectRejection(run(new HttpRequest('GET', `${API}/users`), handler));
 
@@ -144,13 +131,9 @@ describe('authInterceptor', () => {
 
   it('never tries to refresh the login request itself', async () => {
     const handler: HttpHandlerFn = () =>
-      throwError(
-        () => new HttpErrorResponse({ status: HttpStatusCode.Unauthorized }),
-      );
+      throwError(() => new HttpErrorResponse({ status: HttpStatusCode.Unauthorized }));
 
-    await expectRejection(
-      run(new HttpRequest('POST', `${API}/auth/login`, {}), handler),
-    );
+    await expectRejection(run(new HttpRequest('POST', `${API}/auth/login`, {}), handler));
 
     // A failed sign-in is a wrong password, not an expired session. Refreshing
     // would turn one 401 into two requests and could rate-limit the user out of
@@ -161,9 +144,7 @@ describe('authInterceptor', () => {
 
   it('does not refresh on a non-401 error', async () => {
     const handler: HttpHandlerFn = () =>
-      throwError(
-        () => new HttpErrorResponse({ status: HttpStatusCode.Forbidden }),
-      );
+      throwError(() => new HttpErrorResponse({ status: HttpStatusCode.Forbidden }));
 
     await expectRejection(run(new HttpRequest('GET', `${API}/users`), handler));
 
@@ -171,17 +152,19 @@ describe('authInterceptor', () => {
   });
 });
 
-/** Resolves with the observable's first emission. */
+/**
+ * Resolves with the observable's first emission.
+ *
+ * `firstValueFrom` rather than a hand-rolled subscribe: these sources emit
+ * synchronously, so `next` fires *during* the `subscribe()` call — before a
+ * `const sub = source.subscribe(...)` binding exists. Referring to `sub` from
+ * inside the handler therefore threw `Cannot access 'sub' before
+ * initialization`. Every assertion still passed, because the throw happened
+ * after `resolve`, but it surfaced as an unhandled exception that failed CI
+ * with "40 passed, 2 errors".
+ */
 function firstValue(source: Observable<unknown>): Promise<unknown> {
-  return new Promise((resolve, reject) => {
-    const sub = source.subscribe({
-      next: (v) => {
-        resolve(v);
-        sub.unsubscribe();
-      },
-      error: reject,
-    });
-  });
+  return firstValueFrom(source);
 }
 
 /** Resolves once the observable errors; rejects if it unexpectedly succeeds. */
