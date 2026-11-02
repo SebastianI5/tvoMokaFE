@@ -47,8 +47,7 @@ import { TvoToastService } from '../../../core/ui/toast.service';
             <td class="col-actions">
               @if (isEditable(role)) {
                 <p-button
-                  icon="pi pi-ellipsis-v"
-                  [rounded]="true"
+                  icon="pi pi-ellipsis-h"
                   [text]="true"
                   severity="secondary"
                   (onClick)="openActions($event, role, actions, t)"

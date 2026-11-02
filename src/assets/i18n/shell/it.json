@@ -6,7 +6,11 @@
   "nav": {
     "login": "Accedi",
     "register": "Crea account",
-    "menu": "Apri menu"
+    "menu": "Apri menu",
+    "hideSidebar": "Nascondi la barra",
+    "search": "Cerca",
+    "searchPlaceholder": "Cerca una pagina",
+    "searchEmpty": "Nessuna pagina"
   },
   "legal": {
     "privacyTitle": "Informativa sulla privacy",

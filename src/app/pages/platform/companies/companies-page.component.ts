@@ -43,15 +43,8 @@ import { TvoConfirmService } from '../../../core/ui/confirm.service';
   template: `
     <section class="page" *transloco="let t; scope: 'platform'; prefix: 'platform'">
       <header class="page-header">
-        <div>
-          <h1>{{ t('companies.title') }}</h1>
-          <p>{{ t('companies.description') }}</p>
-        </div>
-        <p-button
-          icon="pi pi-plus"
-          [label]="t('companies.create')"
-          (onClick)="openCreate()"
-        />
+        <h1>{{ t('companies.title') }}</h1>
+        <p>{{ t('companies.description') }}</p>
       </header>
 
       <div class="filters">
@@ -72,6 +65,13 @@ import { TvoConfirmService } from '../../../core/ui/confirm.service';
           optionLabel="label"
           optionValue="value"
         />
+        <div class="filter-new">
+          <p-button
+            icon="pi pi-plus"
+            [label]="t('companies.create')"
+            (onClick)="openCreate()"
+          />
+        </div>
       </div>
 
       <p-table
@@ -112,8 +112,7 @@ import { TvoConfirmService } from '../../../core/ui/confirm.service';
             <td>{{ company.createdAt | date: 'short' }}</td>
             <td class="col-actions">
               <p-button
-                icon="pi pi-ellipsis-v"
-                [rounded]="true"
+                icon="pi pi-ellipsis-h"
                 [text]="true"
                 severity="secondary"
                 (onClick)="openActions($event, company, actions, t)"
@@ -175,21 +174,17 @@ import { TvoConfirmService } from '../../../core/ui/confirm.service';
     </section>
   `,
   styles: `
-    .page-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 1.25rem;
-    }
-    .page-header h1 { margin: 0 0 0.25rem; font-size: 1.35rem; }
-    .page-header p { margin: 0; color: var(--p-surface-600); font-size: 0.9rem; }
+    .page-header { margin-bottom: 8px; }
+    .page-header h1 { margin: 0 0 2px; }
+    .page-header p { margin: 4px 0 0; }
     .filters {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 0.75rem;
       margin-bottom: 1rem;
     }
+    .filter-new { margin-left: auto; }
     .filters input[type='search'] { min-width: 16rem; }
     .col-actions {
       width: 4.5rem;

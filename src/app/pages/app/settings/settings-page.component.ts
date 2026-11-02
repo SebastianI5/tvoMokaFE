@@ -89,12 +89,10 @@ import { WorkspaceStore } from '../../../core/workspace/workspace.store';
     }
     .panel {
       display: grid;
-      gap: 1rem;
-      max-width: 28rem;
-      padding: 1.25rem;
-      border: 1px solid var(--p-surface-200);
-      border-radius: 12px;
-      background: var(--p-surface-0);
+      gap: 1.25rem;
+      max-width: 32rem;
+      padding: 0;
+      background: transparent;
     }
     label {
       display: grid;

@@ -5,6 +5,11 @@
     "companies": "Companies",
     "audit": "Activity log",
     "openNav": "Open menu",
+    "hideSidebar": "Hide sidebar",
+    "search": "Search",
+    "searchPlaceholder": "Search a page",
+    "searchEmpty": "No pages",
+    "profile": "Profile",
     "logout": "Sign out"
   },
   "status": {

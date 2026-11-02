@@ -21,11 +21,10 @@ import { Component, input } from '@angular/core';
   styles: `
     .auth-card {
       width: min(100%, 26rem);
-      padding: 1.75rem 1.75rem 1.5rem;
-      border-radius: 12px;
-      border: 1px solid var(--p-surface-200);
-      background: var(--p-surface-0);
-      box-shadow: 0 16px 40px -20px rgba(16, 24, 40, 0.18);
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
     }
     .brand {
       display: flex;
@@ -42,8 +41,8 @@ import { Component, input } from '@angular/core';
       place-items: center;
       width: 1.75rem;
       height: 1.75rem;
-      border-radius: 8px;
-      background: var(--p-primary-700);
+      border-radius: 4px;
+      background: #37352f;
       color: #fff;
       font-size: 0.8rem;
     }

@@ -23,12 +23,11 @@ interface DashLink {
         <p>{{ t('dashboard.description') }}</p>
       </header>
 
-      <div class="grid">
+      <div class="page-list">
         @for (link of links(); track link.routerLink) {
-          <a class="card" [routerLink]="link.routerLink">
-            <h2>{{ t(link.titleKey) }}</h2>
-            <p>{{ t(link.descKey) }}</p>
-            <i class="pi pi-arrow-right" aria-hidden="true"></i>
+          <a class="page-row" [routerLink]="link.routerLink">
+            <span class="page-row-title">{{ t(link.titleKey) }}</span>
+            <span class="page-row-desc">{{ t(link.descKey) }}</span>
           </a>
         }
       </div>
@@ -45,55 +44,39 @@ interface DashLink {
       margin: 0;
       color: var(--p-text-muted-color);
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-      gap: 1rem;
+    .page-list {
+      display: flex;
+      flex-direction: column;
+      margin-top: 8px;
     }
-    .card {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      column-gap: 0.75rem;
-      padding: 1.1rem 1.15rem;
-      border: 1px solid var(--p-surface-200);
-      border-radius: 12px;
-      background: var(--p-surface-0);
+    .page-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 8px 8px;
+      border-radius: 4px;
       text-decoration: none;
       color: inherit;
-      transition:
-        border-color 160ms ease,
-        background-color 160ms ease;
+      transition: background-color 120ms ease;
     }
     @media (hover: hover) and (pointer: fine) {
-      .card:hover {
-        border-color: var(--p-surface-300);
-        background: var(--p-surface-50);
+      .page-row:hover {
+        background: rgba(55, 53, 47, 0.06);
       }
     }
-    .card:focus-visible {
-      outline: 2px solid var(--p-primary-200);
-      outline-offset: 2px;
+    .page-row:focus-visible {
+      outline: 2px solid #a7c9f1;
+      outline-offset: 1px;
     }
-    .card h2 {
-      margin: 0 0 0.3rem;
-      grid-column: 1;
-      font-size: 0.95rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
+    .page-row-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: #37352f;
     }
-    .card p {
-      margin: 0;
-      grid-column: 1;
-      font-size: 0.8125rem;
-      color: var(--p-text-muted-color);
+    .page-row-desc {
+      font-size: 14px;
       line-height: 1.45;
-    }
-    .card i {
-      grid-column: 2;
-      grid-row: 1 / span 2;
-      align-self: center;
-      color: var(--p-surface-400);
-      font-size: 0.8rem;
+      color: #615e59;
     }
   `,
 })

@@ -5,6 +5,11 @@
     "companies": "Aziende",
     "audit": "Log attività",
     "openNav": "Apri il menu",
+    "hideSidebar": "Nascondi la barra",
+    "search": "Cerca",
+    "searchPlaceholder": "Cerca una pagina",
+    "searchEmpty": "Nessuna pagina",
+    "profile": "Profilo",
     "logout": "Esci"
   },
   "status": {

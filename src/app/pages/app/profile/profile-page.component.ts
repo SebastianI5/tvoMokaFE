@@ -170,11 +170,9 @@ import { TvoConfirmService } from '../../../core/ui/confirm.service';
     .identity {
       display: flex;
       flex-direction: column;
-      gap: 1rem;
-      padding: 1.25rem;
-      border: 1px solid var(--p-surface-200);
-      border-radius: 0.75rem;
-      background: var(--p-surface-0);
+      gap: 0.75rem;
+      padding: 0;
+      background: transparent;
     }
     :host ::ng-deep .avatar {
       width: 4.5rem !important;
@@ -207,11 +205,12 @@ import { TvoConfirmService } from '../../../core/ui/confirm.service';
     .panel {
       display: grid;
       gap: 0.75rem;
-      padding: 1.25rem;
-      border: 1px solid var(--p-surface-200);
-      border-radius: 0.75rem;
-      background: var(--p-surface-0);
-      max-width: 32rem;
+      padding: 0 0 1.25rem;
+      border: 0;
+      border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+      border-radius: 0;
+      background: transparent;
+      max-width: 36rem;
     }
     .panel h3 {
       margin: 0;
@@ -236,7 +235,7 @@ import { TvoConfirmService } from '../../../core/ui/confirm.service';
       font-size: 0.75rem;
     }
     .panel-danger {
-      border-color: color-mix(in srgb, var(--p-red-500) 35%, var(--p-surface-200));
+      border-bottom: 0;
     }
     :host ::ng-deep .p-inputtext,
     :host ::ng-deep .p-select,

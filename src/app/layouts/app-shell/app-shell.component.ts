@@ -3,12 +3,8 @@ import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { catchError, filter, map, of, switchMap } from 'rxjs';
-import { MenuItem } from 'primeng/api';
-import { Avatar } from 'primeng/avatar';
 import { Button } from 'primeng/button';
 import { Drawer } from 'primeng/drawer';
-import { Menu } from 'primeng/menu';
-import { AuthService } from '../../core/auth/auth.service';
 import { AuthStore } from '../../core/auth/auth.store';
 import {
   loadTranslocoScope,
@@ -18,6 +14,9 @@ import { MenuService } from '../../core/menu/menu.service';
 import { MenuTreeNode } from '../../core/menu/menu.models';
 import { AdminApiService } from '../../core/admin/admin-api.service';
 import { WorkspaceStore } from '../../core/workspace/workspace.store';
+import { NotionIconComponent, notionIconName } from '../notion-icon/notion-icon.component';
+import { FinderItem, PageFinderComponent } from '../page-finder/page-finder.component';
+import { SidebarAccountComponent } from '../sidebar-account/sidebar-account.component';
 
 type NavItem = {
   label: string;
@@ -35,31 +34,39 @@ type NavItem = {
     TranslocoDirective,
     Button,
     Drawer,
-    Menu,
-    Avatar,
+    NotionIconComponent,
+    PageFinderComponent,
+    SidebarAccountComponent,
   ],
+  styleUrl: '../shell-chrome.scss',
   template: `
     <div class="app-shell" *transloco="let t; scope: 'shell'; prefix: 'shell'">
-      <aside class="sidebar desktop-only">
-        <div class="sidebar-brand">
-          <span class="brand-mark" aria-hidden="true">{{ workspace.initial() }}</span>
-          <span class="brand-name">{{ workspace.name() }}</span>
-        </div>
-        <nav class="nav">
-          @for (item of menuItems(); track item.routerLink) {
-            <a
-              class="nav-link"
-              [routerLink]="item.routerLink"
-              routerLinkActive="active"
-            >
-              @if (item.icon) {
-                <i [class]="item.icon"></i>
-              }
-              <span>{{ item.label }}</span>
-            </a>
-          }
-        </nav>
-      </aside>
+      @if (!sidebarHidden()) {
+        <aside class="sidebar desktop-only">
+          <div class="sidebar-brand">
+            <span class="brand-mark" aria-hidden="true">{{ workspace.initial() }}</span>
+            <span class="brand-name">{{ workspace.name() }}</span>
+          </div>
+          <button type="button" class="nav-link nav-search" (click)="finder.openFinder()">
+            <app-notion-icon name="search" />
+            <span>{{ t('nav.search') }}</span>
+            <kbd>{{ finder.shortcut }}</kbd>
+          </button>
+          <nav class="nav" [attr.aria-label]="workspace.name()">
+            @for (item of menuItems(); track item.routerLink) {
+              <a
+                class="nav-link"
+                [routerLink]="item.routerLink"
+                routerLinkActive="active"
+              >
+                <app-notion-icon [name]="iconName(item.icon)" />
+                <span>{{ item.label }}</span>
+              </a>
+            }
+          </nav>
+          <app-sidebar-account profileLink="/app/profile" />
+        </aside>
+      }
 
       <p-drawer
         [(visible)]="mobileNavOpen"
@@ -71,7 +78,16 @@ type NavItem = {
           <span class="brand-mark" aria-hidden="true">{{ workspace.initial() }}</span>
           <span class="brand-name">{{ workspace.name() }}</span>
         </div>
-        <nav class="nav">
+        <button
+          type="button"
+          class="nav-link nav-search"
+          (click)="mobileNavOpen = false; finder.openFinder()"
+        >
+          <app-notion-icon name="search" />
+          <span>{{ t('nav.search') }}</span>
+          <kbd>{{ finder.shortcut }}</kbd>
+        </button>
+        <nav class="nav" [attr.aria-label]="workspace.name()">
           @for (item of menuItems(); track item.routerLink) {
             <a
               class="nav-link"
@@ -79,17 +95,34 @@ type NavItem = {
               routerLinkActive="active"
               (click)="mobileNavOpen = false"
             >
-              @if (item.icon) {
-                <i [class]="item.icon"></i>
-              }
+              <app-notion-icon [name]="iconName(item.icon)" />
               <span>{{ item.label }}</span>
             </a>
           }
-        </nav>
+          </nav>
+        <app-sidebar-account profileLink="/app/profile" />
       </p-drawer>
+
+      <app-page-finder
+        #finder
+        [items]="finderItems()"
+        [searchLabel]="t('nav.search')"
+        [placeholder]="t('nav.searchPlaceholder')"
+        [emptyLabel]="t('nav.searchEmpty')"
+        (picked)="mobileNavOpen = false"
+      />
 
       <div class="shell-main">
         <header class="topbar">
+          <button
+            type="button"
+            class="icon-btn desktop-only"
+            (click)="sidebarHidden.set(!sidebarHidden())"
+            [attr.aria-label]="sidebarHidden() ? t('nav.menu') : t('nav.hideSidebar')"
+            [attr.aria-expanded]="!sidebarHidden()"
+          >
+            <app-notion-icon name="panel" />
+          </button>
           <p-button
             class="mobile-only"
             icon="pi pi-bars"
@@ -97,25 +130,24 @@ type NavItem = {
             (onClick)="mobileNavOpen = true"
             [ariaLabel]="t('nav.menu')"
           />
-          <span class="topbar-spacer"></span>
-          <button
-            type="button"
-            class="user-trigger"
-            [attr.aria-label]="displayName()"
-            aria-haspopup="menu"
-            (click)="userMenu.toggle($event)"
-          >
-            <span class="user-trigger__identity">
-              <p-avatar
-                [label]="userInitials()"
-                shape="circle"
-                styleClass="user-trigger-avatar"
-              />
-              <span class="user-name">{{ displayName() }}</span>
-            </span>
-            <i class="pi pi-chevron-down user-trigger__chevron" aria-hidden="true"></i>
-          </button>
-          <p-menu #userMenu [model]="userMenuItems()" [popup]="true" appendTo="body" />
+          <nav class="crumb" [attr.aria-label]="workspace.name()">
+            <span class="crumb-parent">{{ workspace.name() }}</span>
+            @if (activeCrumb()) {
+              <span class="crumb-sep" aria-hidden="true">/</span>
+              <span class="crumb-current">
+                <app-notion-icon [name]="activeIcon()" />
+                <span>{{ activeCrumb() }}</span>
+              </span>
+            }
+          </nav>
+          @if (sidebarHidden()) {
+            <div class="top-account desktop-only">
+              <app-sidebar-account profileLink="/app/profile" variant="avatar" />
+            </div>
+          }
+          <div class="top-account mobile-only">
+            <app-sidebar-account profileLink="/app/profile" variant="avatar" />
+          </div>
         </header>
         <main class="content">
           <router-outlet />
@@ -123,212 +155,31 @@ type NavItem = {
       </div>
     </div>
   `,
-  styles: `
-    .app-shell {
-      display: flex;
-      min-height: 100dvh;
-      background: var(--tvo-canvas, #f4f6f8);
-    }
-    .sidebar {
-      width: 15.5rem;
-      flex-shrink: 0;
-      border-right: 1px solid var(--p-surface-200);
-      background: var(--p-surface-0);
-      padding: 1rem 0.75rem;
-    }
-    .sidebar-brand {
-      display: flex;
-      align-items: center;
-      gap: 0.625rem;
-      min-width: 0;
-      padding: 0.35rem 0.75rem 1.15rem;
-      color: var(--p-surface-900);
-      font-weight: 700;
-      font-size: 1rem;
-      letter-spacing: -0.03em;
-    }
-    .brand-name {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .brand-mark {
-      display: grid;
-      place-items: center;
-      width: 1.75rem;
-      height: 1.75rem;
-      border-radius: 8px;
-      background: var(--p-primary-700);
-      color: #fff;
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0;
-    }
-    .nav {
-      display: flex;
-      flex-direction: column;
-      gap: 0.125rem;
-    }
-    .nav-link {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      min-height: 2.5rem;
-      padding: 0.45rem 0.75rem;
-      border-radius: 8px;
-      color: var(--p-surface-700);
-      font-size: 0.875rem;
-      font-weight: 500;
-      text-decoration: none;
-      transition: background-color 160ms ease, color 160ms ease;
-    }
-    .nav-link i {
-      width: 1.1rem;
-      color: var(--p-surface-500);
-      font-size: 0.95rem;
-      text-align: center;
-    }
-    @media (hover: hover) and (pointer: fine) {
-      .nav-link:hover {
-        background: var(--p-surface-100);
-        color: var(--p-surface-900);
-      }
-    }
-    .nav-link.active {
-      background: var(--p-primary-50);
-      color: var(--p-primary-800);
-      font-weight: 600;
-    }
-    .nav-link.active i {
-      color: var(--p-primary-700);
-    }
-    .shell-main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-    .topbar {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      padding: 0.75rem 1.5rem;
-      border-bottom: 1px solid var(--p-surface-200);
-      background: color-mix(in srgb, var(--p-surface-0) 92%, transparent);
-      backdrop-filter: blur(10px);
-    }
-    .topbar-spacer {
-      flex: 1;
-    }
-    .user-trigger {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      min-height: 2.25rem;
-      padding: 0.125rem 0.375rem 0.125rem 0.25rem;
-      border: none;
-      border-radius: 8px;
-      background: transparent;
-      cursor: pointer;
-      color: var(--p-surface-800);
-      font: inherit;
-      font-size: 0.8125rem;
-      font-weight: 500;
-      letter-spacing: -0.01em;
-      transition: background-color 120ms ease-out;
-    }
-    @media (hover: hover) and (pointer: fine) {
-      .user-trigger:hover {
-        background: var(--p-surface-100);
-      }
-      .user-trigger:hover .user-trigger__chevron {
-        color: var(--p-surface-500);
-      }
-    }
-    .user-trigger:active {
-      transform: scale(0.98);
-    }
-    .user-trigger:focus-visible {
-      outline: 2px solid var(--p-primary-200);
-      outline-offset: 2px;
-    }
-    .user-trigger__identity {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      min-width: 0;
-    }
-    :host ::ng-deep .user-trigger-avatar {
-      width: 1.625rem;
-      height: 1.625rem;
-      font-size: 0.625rem;
-      font-weight: 600;
-      flex-shrink: 0;
-    }
-    .user-trigger__chevron {
-      flex-shrink: 0;
-      margin-inline-start: 0.0625rem;
-      color: var(--p-surface-400);
-      font-size: 0.625rem;
-      line-height: 1;
-      transition: color 120ms ease-out;
-    }
-    .user-name {
-      max-width: 11rem;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      color: var(--p-surface-700);
-    }
-    .content {
-      flex: 1;
-      padding: 1.5rem 1.75rem 2.5rem;
-    }
-    .mobile-only {
-      display: none;
-    }
-    @media (max-width: 640px) {
-      .desktop-only {
-        display: none;
-      }
-      .mobile-only {
-        display: inline-flex;
-      }
-      .content {
-        padding: 1.25rem 1rem 2rem;
-      }
-      .user-name {
-        display: none;
-      }
-      .user-trigger {
-        gap: 0.25rem;
-        padding: 0.125rem 0.25rem;
-      }
-      .user-trigger__identity {
-        gap: 0;
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .topbar {
-        backdrop-filter: none;
-      }
-      .user-trigger:active {
-        transform: none;
-      }
-    }
-  `,
 })
 export class AppShellComponent {
   private readonly menuService = inject(MenuService);
   private readonly transloco = inject(TranslocoService);
-  private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
   private readonly adminApi = inject(AdminApiService);
   readonly store = inject(AuthStore);
   readonly workspace = inject(WorkspaceStore);
+
+  readonly sidebarHidden = signal(false);
+  readonly finderItems = computed<FinderItem[]>(() => {
+    const pages = this.menuItems().flatMap((item) =>
+      item.routerLink
+        ? [{ label: item.label, icon: item.icon ?? null, routerLink: item.routerLink }]
+        : [],
+    );
+    return [
+      ...pages,
+      {
+        label: translateInScope(this.transloco, 'shell', 'user.profile'),
+        icon: 'pi pi-user',
+        routerLink: '/app/profile',
+      },
+    ];
+  });
 
   private readonly user$ = toObservable(this.store.user);
   private readonly sessionReady$ = toObservable(
@@ -393,33 +244,34 @@ export class AppShellComponent {
       .subscribe((tree) => this.applyMenuTree(tree));
   }
 
-  displayName(): string {
-    return this.auth.displayName(this.store.user());
+  iconName(icon?: string | null): string {
+    return notionIconName(icon);
   }
 
-  userInitials(): string {
-    const name = this.displayName();
-    const parts = name.split(/\s+/).filter(Boolean);
-    if (parts.length >= 2) {
-      return (parts[0][0] + parts[1][0]).toUpperCase();
+  activeIcon(): string {
+    const path = this.router.url.split('?')[0];
+    const match = this.menuItems().find(
+      (item) =>
+        !!item.routerLink &&
+        (path === item.routerLink || path.startsWith(item.routerLink + '/')),
+    );
+    if (match) return notionIconName(match.icon);
+    if (path.startsWith('/app/profile')) return 'user';
+    return 'page';
+  }
+
+  activeCrumb(): string {
+    const path = this.router.url.split('?')[0];
+    const match = this.menuItems().find(
+      (item) =>
+        !!item.routerLink &&
+        (path === item.routerLink || path.startsWith(item.routerLink + '/')),
+    );
+    if (match) return match.label;
+    if (path.startsWith('/app/profile')) {
+      return translateInScope(this.transloco, 'shell', 'user.profile');
     }
-    return name.slice(0, 2).toUpperCase();
-  }
-
-  userMenuItems(): MenuItem[] {
-    return [
-      {
-        label: translateInScope(this.transloco, 'shell', 'user.profile'),
-        icon: 'pi pi-user',
-        command: () => void this.router.navigateByUrl('/app/profile'),
-      },
-      { separator: true },
-      {
-        label: translateInScope(this.transloco, 'shell', 'user.logout'),
-        icon: 'pi pi-sign-out',
-        command: () => this.auth.logout().subscribe(() => (window.location.href = '/login')),
-      },
-    ];
+    return '';
   }
 
   private applyMenuTree(tree: MenuTreeNode[]): void {

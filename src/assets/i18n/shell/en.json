@@ -6,7 +6,11 @@
   "nav": {
     "login": "Sign in",
     "register": "Create account",
-    "menu": "Open menu"
+    "menu": "Open menu",
+    "hideSidebar": "Hide sidebar",
+    "search": "Search",
+    "searchPlaceholder": "Search a page",
+    "searchEmpty": "No pages"
   },
   "legal": {
     "privacyTitle": "Privacy policy",

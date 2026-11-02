@@ -1,11 +1,16 @@
 @import 'primeicons/primeicons.css';
 
 :root {
-  --tvo-font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
-  --tvo-canvas: #f4f6f8;
+  --tvo-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --tvo-sidebar: #f7f6f3;
+  --tvo-ink: #37352f;
+  --tvo-ink-soft: #615e59;
+  --tvo-line: rgba(55, 53, 47, 0.09);
+  --tvo-hover: rgba(55, 53, 47, 0.08);
+  --tvo-canvas: #ffffff;
   --tvo-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --tvo-page-bg: var(--tvo-canvas);
-  --tvo-text: var(--p-text-color, #1d2939);
+  --tvo-text: var(--tvo-ink);
 }
 
 html,
@@ -19,6 +24,7 @@ body {
   background: var(--tvo-page-bg);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  scrollbar-color: rgba(55, 53, 47, 0.28) transparent;
 }
 
 *,
@@ -28,41 +34,47 @@ body {
 }
 
 a {
-  color: var(--p-primary-700, #134e4a);
+  color: var(--p-primary-500, #0b63ce);
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--p-primary-500, #0f766e) 22%, white);
+  background: rgba(11, 99, 206, 0.18);
+}
+
+input,
+textarea {
+  caret-color: #0b63ce;
 }
 
 .page-header {
-  margin-bottom: 1.25rem;
+  margin: 8px 0 20px;
 }
 
 .page-header h1,
 .page > h1 {
-  margin: 0 0 0.35rem;
-  font-size: 1.375rem;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.25;
-  color: var(--p-surface-900, #101828);
+  margin: 0 0 2px;
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--tvo-ink);
 }
 
 .page-header p,
 .page > p {
-  margin: 0;
-  max-width: 42rem;
-  font-size: 0.875rem;
+  margin: 4px 0 0;
+  max-width: 65ch;
+  font-size: 16px;
+  font-weight: 400;
   line-height: 1.5;
-  color: var(--p-text-muted-color);
+  color: var(--tvo-ink-soft);
 }
 
 label {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--p-surface-800, #1d2939);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--tvo-ink);
 }
 
 .p-button {
@@ -74,7 +86,7 @@ label {
 }
 
 .p-button:active:not(:disabled) {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 .p-button:focus-visible {
@@ -174,26 +186,16 @@ label {
   min-width: 12rem;
 }
 
-@media (max-width: 640px) {
-  .p-inputtext,
-  .p-password-input,
-  .p-select-label,
-  .p-multiselect-label {
-    font-size: 16px;
-  }
-}
-
 /* Toasts — same visual language as .p-confirmdialog above. */
 .tvo-toast {
   width: min(26rem, calc(100vw - 2rem));
 }
 
 .tvo-toast .p-toast-message {
-  border: 1px solid var(--p-content-border-color);
-  border-left-width: 4px;
-  border-radius: var(--p-border-radius-md, 8px);
-  background: var(--p-content-background, #fff);
-  box-shadow: 0 8px 24px rgb(0 0 0 / 10%);
+  border: 1px solid var(--tvo-line);
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 4px 18px rgba(15, 15, 15, 0.12), 0 0 0 1px rgba(15, 15, 15, 0.04);
 }
 
 .tvo-toast .p-toast-message-content {
@@ -224,37 +226,49 @@ label {
   overflow-wrap: anywhere;
 }
 
-.tvo-toast .p-toast-message-success {
-  border-left-color: var(--p-green-500, #22c55e);
-}
 .tvo-toast .p-toast-message-success .p-toast-message-icon {
-  color: var(--p-green-600, #16a34a);
+  color: #1e7a46;
 }
 
-.tvo-toast .p-toast-message-error {
-  border-left-color: var(--p-red-500, #ef4444);
-}
 .tvo-toast .p-toast-message-error .p-toast-message-icon {
-  color: var(--p-red-600, #dc2626);
+  color: #b42318;
 }
 
-.tvo-toast .p-toast-message-warn {
-  border-left-color: var(--p-amber-500, #f59e0b);
-}
 .tvo-toast .p-toast-message-warn .p-toast-message-icon {
-  color: var(--p-amber-600, #d97706);
+  color: #956400;
 }
 
-.tvo-toast .p-toast-message-info {
-  border-left-color: var(--p-primary-500);
-}
 .tvo-toast .p-toast-message-info .p-toast-message-icon {
-  color: var(--p-primary-700);
+  color: #0b63ce;
 }
 
 @media (max-width: 640px) {
   .tvo-toast {
     width: auto;
+  }
+}
+
+.mobile-drawer.p-drawer {
+  background: #f7f6f3;
+  color: #37352f;
+}
+
+.p-drawer.mobile-drawer .p-drawer-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #f7f6f3;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .p-datatable-tbody > tr .col-actions .p-button {
+    opacity: 0;
+    transition: opacity 120ms ease;
+  }
+
+  .p-datatable-tbody > tr:hover .col-actions .p-button,
+  .p-datatable-tbody > tr .col-actions .p-button:focus-visible {
+    opacity: 1;
   }
 }
 
@@ -266,4 +280,11 @@ label {
   .p-button:active:not(:disabled) {
     transform: none;
   }
+
+  .p-datatable-tbody > tr .col-actions .p-button {
+    opacity: 1;
+    transition: none;
+  }
 }
+
+@import './app/core/theme/primeng-notion';

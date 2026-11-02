@@ -1,0 +1,83 @@
+/*
+ * Properties the Aura tokens do not expose. Sizes themselves live in
+ * TvoAuraPreset; this file only stops the 16px page font from stretching
+ * controls, and frames a table like a Notion database.
+ * PrimeNG is loaded in the `primeng` layer, so these unlayered rules win.
+ */
+
+.p-inputtext,
+.p-textarea,
+.p-select-label,
+.p-multiselect-label,
+.p-password-input,
+.p-autocomplete-input,
+.p-datepicker-input,
+.p-inputnumber-input,
+.p-button,
+.p-button-label,
+.p-select-option,
+.p-multiselect-option,
+.p-listbox-option,
+.p-menu-item-label,
+.p-datepicker-day,
+.p-paginator {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.p-inputtext-sm,
+.p-inputtext-lg,
+.p-button-sm,
+.p-button-lg,
+.p-select-sm,
+.p-select-lg,
+.p-multiselect-sm,
+.p-multiselect-lg,
+.p-textarea-sm,
+.p-textarea-lg {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.p-inputtext::placeholder,
+.p-textarea::placeholder {
+  color: #615e59;
+}
+
+.p-datatable {
+  border: 1px solid rgba(55, 53, 47, 0.09);
+  border-radius: 4px;
+  font-size: 14px;
+  color: #37352f;
+}
+
+.p-datatable-table {
+  border-collapse: collapse;
+}
+
+.p-datatable .p-datatable-thead > tr > th,
+.p-datatable .p-datatable-tbody > tr > td,
+.p-datatable .p-datatable-tfoot > tr > td,
+.p-datatable.p-datatable-sm .p-datatable-thead > tr > th,
+.p-datatable.p-datatable-sm .p-datatable-tbody > tr > td,
+.p-datatable.p-datatable-lg .p-datatable-thead > tr > th,
+.p-datatable.p-datatable-lg .p-datatable-tbody > tr > td {
+  padding: 6px 8px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.p-datatable .p-datatable-tbody > tr > td:first-child {
+  font-weight: 500;
+}
+
+.p-datatable .p-button.p-button-icon-only {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+}
+
+.p-datatable .p-paginator {
+  justify-content: flex-start;
+  padding: 16px 4px 12px;
+}

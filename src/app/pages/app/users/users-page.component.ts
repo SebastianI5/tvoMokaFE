@@ -53,13 +53,8 @@ const FILTER_KEYS = ['status', 'role'] as const;
   template: `
     <section class="page" *transloco="let t; scope: 'admin'; prefix: 'admin'">
       <header class="page-header">
-        <div>
-          <h1>{{ t('users.title') }}</h1>
-          <p>{{ t('users.description') }}</p>
-        </div>
-        @if (canWrite()) {
-          <p-button [label]="t('users.create')" icon="pi pi-user-plus" (onClick)="openCreate()" />
-        }
+        <h1>{{ t('users.title') }}</h1>
+        <p>{{ t('users.description') }}</p>
       </header>
 
       @if (!canWrite() && !canManageRoles()) {
@@ -113,6 +108,15 @@ const FILTER_KEYS = ['status', 'role'] as const;
             [text]="true"
             (onClick)="clearFilters()"
           />
+        }
+        @if (canWrite()) {
+          <div class="filter-new">
+            <p-button
+              [label]="t('users.create')"
+              icon="pi pi-plus"
+              (onClick)="openCreate()"
+            />
+          </div>
         }
       </div>
 
@@ -174,8 +178,7 @@ const FILTER_KEYS = ['status', 'role'] as const;
               <td class="col-actions">
                 @if (hasRowActions(user)) {
                   <p-button
-                    icon="pi pi-ellipsis-v"
-                    [rounded]="true"
+                    icon="pi pi-ellipsis-h"
                     [text]="true"
                     severity="secondary"
                     (onClick)="openActions($event, user, actions, t)"
@@ -278,11 +281,10 @@ const FILTER_KEYS = ['status', 'role'] as const;
   `,
   styles: `
     .page-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 1.25rem;
+      margin-bottom: 8px;
+    }
+    .filter-new {
+      margin-left: auto;
     }
     .page-header h1 {
       margin: 0 0 0.35rem;

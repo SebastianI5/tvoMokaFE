@@ -141,8 +141,7 @@ const ASSIGNABLE_ROLES = ['ADMIN', 'MEMBER', 'VIEWER'] as const;
                   <span class="muted">{{ t('detail.ownerLocked') }}</span>
                 } @else {
                   <p-button
-                    icon="pi pi-ellipsis-v"
-                    [rounded]="true"
+                    icon="pi pi-ellipsis-h"
                     [text]="true"
                     severity="secondary"
                     (onClick)="openActions($event, user, actions, t)"
@@ -237,26 +236,33 @@ const ASSIGNABLE_ROLES = ['ADMIN', 'MEMBER', 'VIEWER'] as const;
       gap: 1rem;
       margin: 1rem 0 1.25rem;
     }
-    .page-header h1 { margin: 0 0 0.25rem; font-size: 1.35rem; }
+    .page-header h1 { margin: 0 0 2px; }
     .page-header p { margin: 0; }
     code { font-size: 0.82rem; color: var(--p-surface-600); }
     .facts {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 2rem;
-      margin: 0 0 1.75rem;
-      padding: 1rem 1.25rem;
-      border: 1px solid var(--p-surface-200);
-      border-radius: 10px;
-      background: var(--p-surface-0);
+      display: grid;
+      gap: 6px;
+      margin: 4px 0 28px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+    .facts div {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 12px;
+      align-items: baseline;
+      min-height: 28px;
     }
     .facts dt {
-      color: var(--p-surface-500);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      margin: 0;
+      color: #615e59;
+      font-size: 14px;
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: 0;
     }
-    .facts dd { margin: 0.2rem 0 0; font-weight: 600; }
+    .facts dd { margin: 0; font-weight: 400; }
     .section-head {
       display: flex;
       align-items: center;

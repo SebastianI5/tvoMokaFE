@@ -29,7 +29,7 @@ import { loadTranslocoScope } from '../../core/i18n/transloco-scope';
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      background: var(--tvo-canvas, #f4f6f8);
+      background: #fff;
     }
     .public-header {
       display: flex;
@@ -54,8 +54,8 @@ import { loadTranslocoScope } from '../../core/i18n/transloco-scope';
       place-items: center;
       width: 1.75rem;
       height: 1.75rem;
-      border-radius: 8px;
-      background: var(--p-primary-700);
+      border-radius: 4px;
+      background: #37352f;
       color: #fff;
       font-size: 0.8rem;
       letter-spacing: 0;
@@ -75,8 +75,9 @@ import { loadTranslocoScope } from '../../core/i18n/transloco-scope';
     }
     .primary-link {
       color: #fff;
-      background: var(--p-primary-700);
-      font-weight: 600;
+      background: #0b63ce;
+      border-radius: 4px;
+      font-weight: 500;
     }
     .public-main {
       flex: 1;

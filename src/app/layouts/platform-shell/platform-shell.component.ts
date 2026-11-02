@@ -3,17 +3,17 @@ import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/rou
 import { TranslocoDirective } from '@jsverse/transloco';
 import { Button } from 'primeng/button';
 import { Drawer } from 'primeng/drawer';
-import { AuthService } from '../../core/auth/auth.service';
-import { AuthStore } from '../../core/auth/auth.store';
+import { NotionIconComponent } from '../notion-icon/notion-icon.component';
+import { PageFinderComponent } from '../page-finder/page-finder.component';
+import { SidebarAccountComponent } from '../sidebar-account/sidebar-account.component';
 
 /**
  * Chrome for the platform area.
  *
  * Deliberately does not read `WorkspaceStore`: a platform operator is not
- * inside any company, and showing one tenant's name and colours while they
- * administer all of them is how someone ends up acting on the wrong
- * customer. The dark bar and the fixed "Platform" label exist to make the
- * context unmistakable at a glance.
+ * inside any company, and showing one tenant's name while they administer
+ * all of them is how someone ends up acting on the wrong customer. The
+ * sidebar is named Piattaforma and never a company.
  */
 @Component({
   selector: 'platform-shell',
@@ -25,46 +25,73 @@ import { AuthStore } from '../../core/auth/auth.store';
     TranslocoDirective,
     Button,
     Drawer,
+    NotionIconComponent,
+    PageFinderComponent,
+    SidebarAccountComponent,
   ],
+  styleUrl: '../shell-chrome.scss',
   template: `
     <div
       class="platform-shell"
       *transloco="let t; scope: 'platform'; prefix: 'platform'"
     >
-      <aside class="sidebar desktop-only">
-        <div class="sidebar-brand">
-          <span class="brand-mark" aria-hidden="true">
-            <i class="pi pi-server"></i>
-          </span>
-          <span class="brand-name">{{ t('shell.title') }}</span>
-        </div>
-        <nav class="nav">
-          <a class="nav-link" routerLink="/platform/companies" routerLinkActive="active">
-            <i class="pi pi-building"></i>
-            <span>{{ t('shell.companies') }}</span>
-          </a>
-          <a class="nav-link" routerLink="/platform/audit" routerLinkActive="active">
-            <i class="pi pi-history"></i>
-            <span>{{ t('shell.audit') }}</span>
-          </a>
-        </nav>
-      </aside>
+      @if (!sidebarHidden()) {
+        <aside class="sidebar desktop-only">
+          <div class="sidebar-brand">
+            <span class="brand-mark" aria-hidden="true">
+              <app-notion-icon name="server" size="sm" />
+            </span>
+            <span class="brand-name">{{ t('shell.title') }}</span>
+          </div>
+          <button type="button" class="nav-link nav-search" (click)="finder.openFinder()">
+            <app-notion-icon name="search" />
+            <span>{{ t('shell.search') }}</span>
+            <kbd>{{ finder.shortcut }}</kbd>
+          </button>
+          <nav class="nav" [attr.aria-label]="t('shell.title')">
+            <a class="nav-link" routerLink="/platform/companies" routerLinkActive="active">
+              <app-notion-icon name="building" />
+              <span>{{ t('shell.companies') }}</span>
+            </a>
+            <a class="nav-link" routerLink="/platform/audit" routerLinkActive="active">
+              <app-notion-icon name="audit" />
+              <span>{{ t('shell.audit') }}</span>
+            </a>
+          </nav>
+          <app-sidebar-account profileLink="/platform/profile" />
+        </aside>
+      }
 
-      <p-drawer [(visible)]="mobileNavOpen" position="left" [modal]="true">
+      <p-drawer
+        [visible]="mobileNavOpen()"
+        (visibleChange)="mobileNavOpen.set($event)"
+        position="left"
+        [modal]="true"
+        styleClass="mobile-drawer"
+      >
         <div class="sidebar-brand">
           <span class="brand-mark" aria-hidden="true">
-            <i class="pi pi-server"></i>
+            <app-notion-icon name="server" size="sm" />
           </span>
           <span class="brand-name">{{ t('shell.title') }}</span>
         </div>
-        <nav class="nav">
+        <button
+          type="button"
+          class="nav-link nav-search"
+          (click)="mobileNavOpen.set(false); finder.openFinder()"
+        >
+          <app-notion-icon name="search" />
+          <span>{{ t('shell.search') }}</span>
+          <kbd>{{ finder.shortcut }}</kbd>
+        </button>
+        <nav class="nav" [attr.aria-label]="t('shell.title')">
           <a
             class="nav-link"
             routerLink="/platform/companies"
             routerLinkActive="active"
             (click)="mobileNavOpen.set(false)"
           >
-            <i class="pi pi-building"></i>
+            <app-notion-icon name="building" />
             <span>{{ t('shell.companies') }}</span>
           </a>
           <a
@@ -73,14 +100,37 @@ import { AuthStore } from '../../core/auth/auth.store';
             routerLinkActive="active"
             (click)="mobileNavOpen.set(false)"
           >
-            <i class="pi pi-history"></i>
+            <app-notion-icon name="audit" />
             <span>{{ t('shell.audit') }}</span>
           </a>
-        </nav>
+          </nav>
+        <app-sidebar-account profileLink="/platform/profile" />
       </p-drawer>
 
-      <div class="main">
+      <app-page-finder
+        #finder
+        [items]="[
+          { label: t('shell.companies'), icon: 'pi pi-building', routerLink: '/platform/companies' },
+          { label: t('shell.audit'), icon: 'pi pi-history', routerLink: '/platform/audit' },
+          { label: t('shell.profile'), icon: 'pi pi-user', routerLink: '/platform/profile' }
+        ]"
+        [searchLabel]="t('shell.search')"
+        [placeholder]="t('shell.searchPlaceholder')"
+        [emptyLabel]="t('shell.searchEmpty')"
+        (picked)="mobileNavOpen.set(false)"
+      />
+
+      <div class="shell-main">
         <header class="topbar">
+          <button
+            type="button"
+            class="icon-btn desktop-only"
+            (click)="sidebarHidden.set(!sidebarHidden())"
+            [attr.aria-label]="sidebarHidden() ? t('shell.openNav') : t('shell.hideSidebar')"
+            [attr.aria-expanded]="!sidebarHidden()"
+          >
+            <app-notion-icon name="panel" />
+          </button>
           <p-button
             class="mobile-only"
             icon="pi pi-bars"
@@ -89,16 +139,22 @@ import { AuthStore } from '../../core/auth/auth.store';
             [ariaLabel]="t('shell.openNav')"
             (onClick)="mobileNavOpen.set(true)"
           />
-          <span class="context-badge">{{ t('shell.badge') }}</span>
-          <span class="spacer"></span>
-          <span class="actor">{{ store.user()?.email }}</span>
-          <p-button
-            icon="pi pi-sign-out"
-            severity="secondary"
-            [text]="true"
-            [ariaLabel]="t('shell.logout')"
-            (onClick)="logout()"
-          />
+          <nav class="crumb" [attr.aria-label]="t('shell.title')">
+            <span class="crumb-parent">{{ t('shell.title') }}</span>
+            <span class="crumb-sep" aria-hidden="true">/</span>
+            <span class="crumb-current">
+              <app-notion-icon [name]="sectionIcon()" />
+              <span>{{ sectionLabel(t) }}</span>
+            </span>
+          </nav>
+          @if (sidebarHidden()) {
+            <div class="top-account desktop-only">
+              <app-sidebar-account profileLink="/platform/profile" variant="avatar" />
+            </div>
+          }
+          <div class="top-account mobile-only">
+            <app-sidebar-account profileLink="/platform/profile" variant="avatar" />
+          </div>
         </header>
         <main class="content">
           <router-outlet />
@@ -106,132 +162,31 @@ import { AuthStore } from '../../core/auth/auth.store';
       </div>
     </div>
   `,
-  styles: `
-    .platform-shell {
-      display: flex;
-      height: 100dvh;
-      overflow: hidden;
-      background: var(--tvo-canvas, #f4f6f8);
-    }
-    .sidebar {
-      width: 15.5rem;
-      flex-shrink: 0;
-      overflow-y: auto;
-      border-right: 1px solid var(--p-surface-800);
-      background: var(--p-surface-900);
-      padding: 1rem 0.75rem;
-    }
-    .sidebar-brand {
-      display: flex;
-      align-items: center;
-      gap: 0.625rem;
-      padding: 0.35rem 0.75rem 1.15rem;
-      color: #fff;
-      font-weight: 700;
-      font-size: 1rem;
-      letter-spacing: -0.03em;
-    }
-    .brand-mark {
-      display: grid;
-      place-items: center;
-      width: 1.75rem;
-      height: 1.75rem;
-      border-radius: 8px;
-      background: var(--p-primary-500);
-      color: #fff;
-      font-size: 0.8rem;
-    }
-    .nav {
-      display: flex;
-      flex-direction: column;
-      gap: 0.125rem;
-    }
-    .nav-link {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      min-height: 2.5rem;
-      padding: 0.45rem 0.75rem;
-      border-radius: 8px;
-      color: var(--p-surface-300);
-      font-size: 0.875rem;
-      font-weight: 500;
-      text-decoration: none;
-      transition: background-color 160ms ease, color 160ms ease;
-    }
-    .nav-link i {
-      width: 1.1rem;
-      font-size: 0.95rem;
-      text-align: center;
-    }
-    @media (hover: hover) and (pointer: fine) {
-      .nav-link:hover {
-        background: var(--p-surface-800);
-        color: #fff;
-      }
-    }
-    .nav-link.active {
-      background: var(--p-surface-800);
-      color: #fff;
-    }
-    .main {
-      flex: 1;
-      min-width: 0;
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-    }
-    .topbar {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      flex-shrink: 0;
-      padding: 0.6rem 1.25rem;
-      border-bottom: 1px solid var(--p-surface-200);
-      background: var(--p-surface-0);
-    }
-    /* Always visible: the operator must never be unsure which side they are on. */
-    .context-badge {
-      padding: 0.2rem 0.6rem;
-      border-radius: 999px;
-      background: var(--p-surface-900);
-      color: #fff;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-    .spacer { flex: 1; }
-    .actor {
-      color: var(--p-surface-600);
-      font-size: 0.85rem;
-    }
-    .content {
-      flex: 1;
-      min-height: 0;
-      overflow-y: auto;
-      padding: 1.5rem 1.25rem 3rem;
-    }
-    .desktop-only { display: block; }
-    .mobile-only { display: none; }
-    @media (max-width: 960px) {
-      .desktop-only { display: none; }
-      .mobile-only { display: inline-flex; }
-      .content { padding: 1rem 0.9rem 2.5rem; }
-    }
-  `,
 })
 export class PlatformShellComponent {
-  private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
-  protected readonly store = inject(AuthStore);
 
   protected readonly mobileNavOpen = signal(false);
+  protected readonly sidebarHidden = signal(false);
 
-  protected logout(): void {
-    this.auth.logout().subscribe({
-      next: () => void this.router.navigateByUrl('/login'),
-      error: () => void this.router.navigateByUrl('/login'),
-    });
+  protected section(): 'companies' | 'audit' | 'profile' {
+    const url = this.router.url;
+    if (url.includes('/platform/audit')) return 'audit';
+    if (url.includes('/platform/profile')) return 'profile';
+    return 'companies';
+  }
+
+  protected sectionIcon(): string {
+    const section = this.section();
+    if (section === 'audit') return 'audit';
+    if (section === 'profile') return 'user';
+    return 'building';
+  }
+
+  protected sectionLabel(t: (key: string) => string): string {
+    const section = this.section();
+    if (section === 'audit') return t('shell.audit');
+    if (section === 'profile') return t('shell.profile');
+    return t('shell.companies');
   }
 }

@@ -179,6 +179,13 @@ export const routes: Routes = [
             (m) => m.PlatformAuditPageComponent,
           ),
       },
+      {
+        path: 'profile',
+        loadComponent: () =>
+          import('./pages/app/profile/profile-page.component').then(
+            (m) => m.ProfilePageComponent,
+          ),
+      },
     ],
   },
   { path: '**', redirectTo: '' },

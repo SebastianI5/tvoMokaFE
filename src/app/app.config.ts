@@ -29,6 +29,9 @@ export const appConfig: ApplicationConfig = {
         preset: TvoAuraPreset,
         options: {
           darkModeSelector: '.dark-mode',
+          cssLayer: {
+            name: 'primeng',
+          },
         },
       },
     }),

@@ -95,19 +95,19 @@ import { TvoToastService } from '../../../core/ui/toast.service';
   `,
   styles: `
     .page-header { margin-bottom: 1.25rem; }
-    .page-header h1 { margin: 0 0 0.25rem; font-size: 1.35rem; }
-    .page-header p { margin: 0; color: var(--p-surface-600); font-size: 0.9rem; }
+    .page-header h1 { margin: 0 0 2px; }
+    .page-header p { margin: 4px 0 0; }
     .filters { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
     .filters input[type='search'] { min-width: 16rem; }
     code { font-size: 0.82rem; }
     .muted { color: var(--p-surface-500); }
     .platform-tag {
-      padding: 0.1rem 0.45rem;
-      border-radius: 999px;
-      background: var(--p-surface-900);
-      color: #fff;
-      font-size: 0.7rem;
-      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 3px;
+      background: #e8e7e4;
+      color: #37352f;
+      font-size: 12px;
+      font-weight: 500;
     }
   `,
 })
