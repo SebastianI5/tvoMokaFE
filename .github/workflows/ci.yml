@@ -13,14 +13,12 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - name: Sync OpenAPI (BE sibling or existing copy)
-        run: |
-          mkdir -p openapi
-          if [ -f ../tvoMokaBE/openapi/openapi.json ]; then
-            cp ../tvoMokaBE/openapi/openapi.json openapi/openapi.json
-          else
-            npm run api:sync
-          fi
+      - name: Refuse a committed PrimeNG license
+        run: npm run secrets:check
+      - name: OpenAPI contract is committed
+        run: test -s openapi/openapi.json
+      - name: Sync OpenAPI when a sibling checkout or live API is present
+        run: npm run api:sync
       - name: Lint
         # The project had no lint target at all, so nothing checked the Angular
         # half of the codebase — including the template accessibility rules,

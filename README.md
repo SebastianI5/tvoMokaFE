@@ -1,6 +1,12 @@
 # tvoMokaFE
 
-Angular 22 standalone CRM shell for the tvoMOKA boilerplate: SSR marketing pages, cookie-auth app shell, RBAC-gated admin screens, Transloco (en/it), PrimeNG 22.
+Angular 22 shell for the tvoMOKA boilerplate: SSR marketing pages, a cookie-auth tenant app, a separate ROOT platform console, Transloco (en/it), PrimeNG 22.
+
+Clone this next to `tvoMokaBE` and `tvoMokaSETUP`. Day-0 setup: [tvoMokaSETUP](https://github.com/SebastianI5/tvoMokaSETUP/blob/main/README.md). Production: [deploy/README.md](https://github.com/SebastianI5/tvoMokaSETUP/blob/main/deploy/README.md).
+
+`openapi/openapi.json` is committed. `npm run api:sync` refreshes it from a running API or from the sibling backend, and exits 1 if neither exists and the file is missing.
+
+Do not commit a PrimeNG license. Leave `environment.ts` empty. For a local key, set `window.__TVO_PRIMENG_LICENSE__` in `public/runtime-config.js` and keep that line uncommitted (`npm run secrets:check` fails on a JWT in that file). In Docker, set `PRIMENG_LICENSE`; the server writes it into `/runtime-config.js`.
 
 ## Prerequisites
 

@@ -33,7 +33,7 @@ if (existsSync(dest)) {
   process.exit(0);
 }
 
-console.warn(
-  'OpenAPI sync skipped: no live API, no BE openapi.json, no existing FE copy. See openapi/README.md.',
+console.error(
+  'OpenAPI contract missing: no live API, no BE openapi.json, no committed FE copy. See openapi/README.md.',
 );
-process.exit(0);
+process.exit(1);

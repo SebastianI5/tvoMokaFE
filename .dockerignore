@@ -1,7 +1,10 @@
 node_modules
-.angular
 dist
+.angular
+coverage
 .git
 .env
+.env.*
+*.log
 *.md
 e2e

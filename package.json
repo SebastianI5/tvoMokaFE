@@ -11,6 +11,7 @@
     "lint:fix": "eslint . --fix",
     "api:sync": "node scripts/sync-openapi.mjs",
     "i18n:check": "node scripts/check-i18n.mjs",
+    "secrets:check": "node scripts/check-no-secrets.mjs",
     "serve:ssr": "node dist/tvoMokaFE/server/server.mjs",
     "serve:ssr:tvoMokaFE": "node dist/tvoMokaFE/server/server.mjs"
   },
