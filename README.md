@@ -1,6 +1,17 @@
 # tvoMokaFE
 
-Angular 22 shell for the tvoMOKA boilerplate: SSR marketing pages, a cookie-auth tenant app, a separate ROOT platform console, Transloco (en/it), PrimeNG 22.
+Angular 22 frontend of **[tvoMOKA](https://github.com/SebastianI5/tvoMokaSETUP)**, a multi-tenant B2B SaaS foundation.
+
+## What's inside
+
+- Server-side rendering for marketing pages, client-side tenant app
+- Cookie-only auth with a refresh interceptor and token pages that skip session bootstrap
+- Permission guards that mirror the API permission catalog
+- A separate ROOT platform console
+- Transloco (en/it), PrimeNG 22, Vitest
+- API types synced from the committed OpenAPI contract
+
+## Setup
 
 Clone this next to `tvoMokaBE` and `tvoMokaSETUP`. Day-0 setup: [tvoMokaSETUP](https://github.com/SebastianI5/tvoMokaSETUP/blob/main/README.md). Production: [deploy/README.md](https://github.com/SebastianI5/tvoMokaSETUP/blob/main/deploy/README.md).
 
